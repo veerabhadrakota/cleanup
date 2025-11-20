@@ -105,13 +105,25 @@ ORCHESTRATOR_API_KEY=YOUR_ORCHESTRATOR_API_KEY # Optional. Set this to activate 
 JIRA_MCP_SERVER_URL=http://localhost:9000/sse # Default: http://localhost:9000/sse. The URL of the Jira MCP server.
 
 # Zephyr Test Management System
-ZEPHYR_BASE_URL=YOUR_ZEPHYR_BASE_URL # Required. The base URL of your Zephyr instance.
-ZEPHYR_API_TOKEN=YOUR_ZEPHYR_API_TOKEN # Required. API token for Zephyr authentication.
+ZEPHYR_BASE_URL=YOUR_ZEPHYR_BASE_URL                # TODO:1 The base URL of your Zephyr instance.
+ZEPHYR_API_TOKEN=YOUR_ZEPHYR_API_TOKEN              # TODO:2 API token for Zephyr authentication.
+
+# GOOGLE
+GOOGLE_API_KEY=YOUR_GOOGLE_API_KEY                  # TODO:3 GOOGLE API token
 
 # Agent Configuration
 AGENT_BASE_URL=http://localhost # Default: http://localhost. Base URL for agents.
 PORT=8001 # Default: 8001. The internal port an agent listens on.
 EXTERNAL_PORT=8001 # Default: 8001. The externally accessible port for the agent.
+
+TESTCASE_GENERATION_PORT=8002
+TESTCASE_GENERATION_EXTERNAL_PORT=8002
+
+TESTCASE_CLASSIFICATION_PORT=8003
+TESTCASE_CLASSIFICATION_EXTERNAL_PORT=8003
+
+TESTCASE_REVIEW_PORT=8004
+TESTCASE_REVIEW_EXTERNAL_PORT=8004
 
 # Agent Discovery (for remote agents)
 REMOTE_EXECUTION_AGENT_HOSTS=http://localhost # Default: http://localhost. Comma-separated URLs of remote agent hosts.
@@ -119,8 +131,7 @@ AGENT_DISCOVERY_PORTS=8001-8006 # Default: 8001-8006. Port range for agent disco
 
 # Google Cloud Storage (for attachments)
 USE_GOOGLE_CLOUD_STORAGE=False # Default: False. Is set to "True" if running in the Google Cloud.
-GOOGLE_CLOUD_STORAGE_BUCKET_NAME=YOUR_BUCKET_NAME # Required if USE_GOOGLE_CLOUD_STORAGE is True. The name of the GCS 
-                                 bucket in which downloaded by Jira MCP server attachments are stored.
+GOOGLE_CLOUD_STORAGE_BUCKET_NAME=YOUR_BUCKET_NAME # Required if USE_GOOGLE_CLOUD_STORAGE is True. The name of the GCS bucket in which downloaded by Jira MCP server attachments are stored.
 JIRA_ATTACHMENTS_CLOUD_STORAGE_FOLDER=jira # Default: jira. The folder within the GCS bucket where Jira attachments are stored.
 
 # OpenTelemetry (for tracing and metrics)
@@ -144,8 +155,9 @@ PROMPT_GUARD_PROVIDER=protect_ai # Default: protect_ai. The provider for prompt 
 PROMPT_INJECTION_MIN_SCORE=0.8 # Default: 0.8. The minimum score for a prompt to be considered an injection.
 PROMPT_INJECTION_MODEL_NAME=ProtectAI/deberta-v3-base-prompt-injection-v2 # Default: ProtectAI/deberta-v3-base-prompt-injection-v2. The name of the model used for prompt injection detection.
 
-**Note on Prompt Injection Model Download:**
-If `PROMPT_INJECTION_CHECK_ENABLED` is set to `True` and you are running the orchestrator or agents locally (not in a Docker container deployed to the cloud), you must manually download the prompt injection detection model. This is done by running the `scripts/download_model.py` script. When deploying to cloud environments via Docker, the model download is handled automatically as part of the Docker image build process.
+
+# **Note on Prompt Injection Model Download:**
+# If `PROMPT_INJECTION_CHECK_ENABLED` is set to `True` and you are running the orchestrator or agents locally (not in a Docker container deployed to the cloud), you must manually download the prompt injection detection model. This is done by running the `scripts/download_model.py` script. When deploying to cloud environments via Docker, the model download is handled automatically as part of the Docker image build process.
 # Specific Agent Model Names (example values, adjust as needed)
 # These specify the AI model to be used by each component.
 # Refer to your model provider's documentation for available model names.
@@ -201,24 +213,24 @@ To run the Jira MCP server, you will need Docker installed.
 
     * **Requirements Review Agent:**
       ```bash
-      python agents/requirements_review/main.py
+      python -m agents.requirements_review.main
       ```
     * **Test Case Generation Agent:**
       ```bash
-      python agents/test_case_generation/main.py
+      python -m agents.test_case_generation.main
       ```
     * **Test Case Classification Agent:**
       ```bash
-      python agents/test_case_classification/main.py
+      python -m agents.test_case_classification.main
       ```
     * **Test Case Review Agent:**
       ```bash
-      python agents/test_case_review/main.py
+      python -m agents.test_case_review.main
       ```
 
 2. **Start the Orchestrator:**
    ```bash
-   python orchestrator/main.py
+   python.exe -m orchestrator.main
    ```
 
 ### Deployment to Google Cloud Run
